@@ -23,7 +23,7 @@ export const JIREI: Record<string, Jirei[]> = {
       en: {
         title: 'Using Meet captions in face-to-face lessons to “see” the teacher’s instructions',
         body: 'A student who needs hearing support opens Google Meet on a Chromebook and uses ChromeOS live captions to read what the teacher says. The screen is split between the textbook and a Google Doc, and the caption bubble can be moved out of the way. No extra devices are needed — just the school Chromebook.',
-        note: 'A practice from the operator’s own lessons (Hyogo Prefectural Harima Special Needs School), featured on Google’s official blog (in Japanese).',
+        note: 'A practice from the operator’s own lessons (Hyogo Prefectural Harima School For Students With Special Needs), featured on Google’s official blog (in Japanese).',
         src: 'Google Japan blog (Japanese)',
       },
       url: 'https://blog.google/intl/ja-jp/company-news/outreach-initiatives/ai-google-for-education/',
