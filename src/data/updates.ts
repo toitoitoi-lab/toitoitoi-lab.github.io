@@ -13,6 +13,13 @@ export type Update = { date: string; title: { ja: string; en: string }; ja: stri
 
 export const UPDATES: Update[] = [
   {
+    date: '2026-12-17',
+    title: { ja: '英語アプリ「Sunlit Path」を v0.37 に更新', en: 'English app “Sunlit Path” updated to v0.37' },
+    ja: '英語アプリ「Sunlit Path」を v0.37 に更新しました。レベルに「B1まで」「B2まで」を加え、辞書も B2 までになりました。文法を1つずつ練習する「文法フォーカス」（現在完了・助動詞・to不定詞・受け身。使い方ごとの練習、似た文法とくらべる練習、まとめテストつき）、聞いて単語を並べて文をつくる「ならべて深める」、文章を読んで聞いて答える「6 読む」を加えました。新しいテーマ「A Day Abroad」では、世界の50以上の都市の地図で道案内をしながら、旅で使う英語を練習できます。学んだ日やできるようになったことを残す「学びの記録」、色や文字の太さの設定も加えました。',
+    en: 'Updated the English app “Sunlit Path” to v0.37. New levels “up to B1” and “up to B2”, with the dictionary now reaching B2. A new grammar focus practises one point at a time (present perfect, modal verbs, to-infinitives, the passive), with practice for each use, comparisons with similar grammar and a final check. “Build it” lets you listen and put words in order to make a sentence, and a new reading step adds reading and listening with questions. In the new theme “A Day Abroad”, you practise travel English while giving directions on maps of more than 50 cities around the world. A learning record (days studied and what you can now do) and settings for colors and text weight were also added.',
+    href: '/kyozai/#sunlit-path',
+  },
+  {
     date: '2026-11-28',
     title: { ja: 'ドイツ語版（Deutsch）を公開', en: 'German version (Deutsch) published' },
     ja: 'ドイツ語版を公開しました。英語版と同じページを、ドイツ語で読めます。各ページのいちばん上に「日本語・English・Deutsch」の切りかえを置き、お問い合わせもドイツ語で使えるようにしました。',
