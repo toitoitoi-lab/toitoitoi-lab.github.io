@@ -104,7 +104,7 @@ export const KYOZAI: Kyozai[] = [
       feedback: { label: '感想・アイディアを送る（アンケート）', url: 'https://docs.google.com/forms/d/e/1FAIpQLSc3R8i7D8kRUMzkaInJLEQpUmNowOKodff45p-S1317smjEcg/viewform' },
       note: 'ログインなしで使えます。答えや記録は、使っている人のスマホやパソコンの、ブラウザの中だけに残ります。声で答えるときは、ブラウザの音声入力を使うので、声がブラウザの会社に送られることがあります。',
       limits: {
-        summary: '学校の中で動かさないときに、使えない機能',
+        summary: '公開版では使えない機能（学校の Google アカウントで設定すると使えます）',
         lead: ['ここから開くのは「公開版」です。ログインなしで、だれでも使えます。', '学校の Google アカウントの中で動かす「学校版」とちがい、次の機能は使えません。'],
         items: [
           '<b>写真の読み取り</b>：紙に書いた文を写真にとって、文字にすること。写真を見ながら、キーボードで入れることはできます。',
@@ -137,7 +137,7 @@ export const KYOZAI: Kyozai[] = [
       feedback: { label: 'Send impressions and ideas (survey)', url: 'https://docs.google.com/forms/d/e/1FAIpQLSc3R8i7D8kRUMzkaInJLEQpUmNowOKodff45p-S1317smjEcg/viewform' },
       note: 'No login needed. Your answers and records stay only in the browser on the phone or computer you are using. When you answer by voice, your browser’s speech recognition is used, so your voice may be sent to the browser’s provider.',
       limits: {
-        summary: 'What you cannot do outside a school setup',
+        summary: 'Not available in the public version (available when set up in a school Google account)',
         lead: ['This link opens the public version. Anyone can use it without logging in.', 'Unlike the school version, which runs inside a school’s Google accounts, it does not have these features:'],
         items: [
           '<b>Reading text from photos</b>: turning a photo of handwriting on paper into text. You can still look at the photo and type.',
