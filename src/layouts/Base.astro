@@ -40,8 +40,8 @@ const nav = ja
 const t = ja
   ? { skipMain: '本文へ移動', skipMap: 'サイトマップへ移動', settings: '表示設定', sitemap: 'サイトマップ', close: '表示設定を閉じる',
       detail: '説明の量', dFold: 'たたむ（図と要点）', dOpen: '最初から開く（文字で詳しく）', dHint: '図や表のあるページで、くわしい説明を最初からたたむか、開いておくかを選べます。どちらでも、書かれている内容は同じです。読み上げ機能で文字を読む方や、文字で読みたい方は「最初から開く」が便利です。',
-      theme: '明るさ', dark: 'ダーク', light: 'ライト', contrast: 'ハイコントラスト',
-      accent: '強調色', aLime: 'ライム（黄緑）', aYellow: 'イエロー（黄）', aCyan: 'シアン（水色）', aHint: 'ボタンや見出しの印に使う色です。ハイコントラストでは、いちばん見やすい黄色に固定されます。',
+      theme: '色', dark: 'ダーク', light: 'ライト', contrast: 'ハイコントラスト',
+      accent: '強調色', aLime: 'ライム（黄緑）', aYellow: 'イエロー（黄）', aCyan: 'シアン（水色）', aHint: 'ボタンや見出しの印に使う色です。「ダーク」と「ライト」のときに使います。ハイコントラストは黄色、パステルはそれぞれの色に固定されます。',
       font: '文字の形', ud: 'すっきり（UDゴシック）', kyo: '学校で習う形（教科書体）',
       size: '文字の大きさ', m: '標準', l: '大', xl: '特大', space: '文字の間隔', normal: '標準', wide: 'ひろめ',
       reset: '最初の設定にもどす', float: '操作ボタン', fRight: '右下', fLeft: '左下', fHide: 'かくす', fFree: '自由に動かす', fDock: '画面の最下部', fTop: '画面の最上部', fHint: '操作ボタンは、どのページにもある「もどる・上へ・下へ・トップ・表示設定」のボタンです。画面を見ずに、読み上げ機能で位置を覚えて操作する方には、「画面の最上部」か「画面の最下部」がおすすめです。いつも同じ位置にあり、画面の端をさわれば見つかります（「自由に動かす」は位置が変わるため、おすすめしません）。', orient: '操作ボタンの並べ方', oRow: '横に並べる', oCol: '縦に並べる', skipBar: '操作ボタンへ移動', keyHelp: 'キーボードでは、どこにいても Alt＋Shift＋M（Macは option＋shift＋M）で操作ボタンへ移動できます。「かくす」にしているときも呼び出せます。もう一度押すか Esc で、元の場所にもどります。', fbShown: '操作ボタンを一時的に表示しています', newTab: '（新しいタブで開きます）', fbMove: '動かす', fbMoveHelp: 'ドラッグするか、選んで矢印キーで動かせます', fbNav: '操作ボタン', fbBack: 'もどる', fbTop: '上へ', fbBottom: '下へ', fbHome: 'トップ', fbFold: 'たたむ', fbOpen: 'ひらく', fbOpenLong: '操作ボタンをひらく', saved: '設定はこのブラウザに保存され、どのページでも同じ表示になります。',
@@ -49,8 +49,8 @@ const t = ja
       disclaimer: '公立学校の教員が個人の活動として運営しています。所属機関の見解を示すものではありません。' }
   : { skipMain: 'Skip to main content', skipMap: 'Skip to sitemap', settings: 'Display', sitemap: 'Sitemap', close: 'Close display settings',
       detail: 'Amount of explanation', dFold: 'Folded (charts and key points)', dOpen: 'Open (full text)', dHint: 'On pages with charts and tables, choose whether detailed explanations start folded or open. The content is the same either way. “Open” is handy if you use a screen reader or prefer reading text.',
-      theme: 'Brightness', dark: 'Dark', light: 'Light', contrast: 'High contrast',
-      accent: 'Accent color', aLime: 'Lime', aYellow: 'Yellow', aCyan: 'Cyan', aHint: 'Used for buttons and highlights. High contrast always uses yellow, the easiest to see.',
+      theme: 'Color', dark: 'Dark', light: 'Light', contrast: 'High contrast',
+      accent: 'Accent color', aLime: 'Lime', aYellow: 'Yellow', aCyan: 'Cyan', aHint: 'Used for buttons and highlights in Dark and Light. High contrast always uses yellow, and each pastel uses its own color.',
       font: 'Letter shapes', ud: 'Clear (UD Gothic)', kyo: 'As taught at school',
       size: 'Text size', m: 'Standard', l: 'Large', xl: 'Extra large', space: 'Spacing', normal: 'Standard', wide: 'Wide',
       reset: 'Reset to defaults', float: 'Action buttons', fRight: 'Bottom right', fLeft: 'Bottom left', fHide: 'Hide', fFree: 'Move freely', fDock: 'Bottom edge of the screen', fTop: 'Top edge of the screen', fHint: 'The action buttons (Back, Top of page, Bottom, Home, Display) are on every page. If you use a screen reader and find buttons by remembering where they are, choose "Top edge of the screen" or "Bottom edge of the screen". They always stay in the same place, and you can find them by touching the edge of the screen. ("Move freely" is not recommended, because the position can change.)', orient: 'Button layout', oRow: 'In a row', oCol: 'In a column', skipBar: 'Skip to action buttons', keyHelp: 'With a keyboard, press Alt+Shift+M (option+shift+M on a Mac) from anywhere to jump to the action buttons, even when they are hidden. Press it again, or Esc, to go back to where you were.', fbShown: 'Action buttons shown for now', newTab: ' (opens in a new tab)', fbMove: 'Move', fbMoveHelp: 'Drag it, or focus it and use the arrow keys', fbNav: 'Action buttons', fbBack: 'Back', fbTop: 'Top of page', fbBottom: 'Bottom', fbHome: 'Home', fbFold: 'Fold', fbOpen: 'Open', fbOpenLong: 'Open action buttons', saved: 'Your choices are saved in this browser and used on every page.',
@@ -65,8 +65,18 @@ const langLinks = [
   { l: 'en', label: 'English', href: '/en' + basePath },
   { l: 'de', label: 'Deutsch', href: '/de' + basePath },
 ];
+// 色の一覧。いちばん上の「色」の丸と、「表示設定」の両方に出る（配色は global.css の data-theme）
+const THEMES = [
+  { v: 'dark', label: t.dark, c: '#0B0C0F' },
+  { v: 'light', label: t.light, c: '#E2DDD0' },
+  { v: 'contrast', label: t.contrast, c: 'linear-gradient(90deg, #000 50%, #FFE500 50%)' },
+  { v: 'ichigo', label: ja ? 'いちごミルク' : 'Strawberry', c: '#FFB3C9' },
+  { v: 'lavender', label: ja ? 'ラベンダー' : 'Lavender', c: '#CDB8FB' },
+  { v: 'mint', label: ja ? 'ミント' : 'Mint', c: '#A5E6CB' },
+  { v: 'sora', label: ja ? 'そらいろ' : 'Sky blue', c: '#A8D3FB' },
+];
 const groups = [
-  { name: 'theme', legend: t.theme, opts: [['dark', t.dark], ['light', t.light], ['contrast', t.contrast]] },
+  { name: 'theme', legend: t.theme, opts: THEMES.map((x) => [x.v, x.label]) },
   { name: 'accent', legend: t.accent, hint: t.aHint, opts: [['lime', t.aLime], ['yellow', t.aYellow], ['cyan', t.aCyan]] },
   { name: 'font', legend: t.font, opts: [['ud', t.ud], ['kyo', t.kyo]] },
   { name: 'size', legend: t.size, opts: [['m', t.m], ['l', t.l], ['xl', t.xl]] },
@@ -94,6 +104,7 @@ const groups = [
   <script is:inline>
     (function () {
       var d = document.documentElement;
+      d.classList.add('js');
       function get(k, def) { try { return localStorage.getItem('t3-' + k) || def; } catch (e) { return def; } }
       var auto = 'dark';
       try { if (matchMedia('(prefers-contrast: more)').matches || matchMedia('(forced-colors: active)').matches) auto = 'contrast'; } catch (e) {}
@@ -121,13 +132,28 @@ const groups = [
     </ul>
   </nav>
 
-  <header class="site-header">
+  <div class="quickset" role="region" aria-label={ja ? '色と文字の大きさ' : 'Color and text size'}>
+    <div>
+      <span class="qs-label" aria-hidden="true">{ja ? '色' : 'Color'}</span>
+      <div class="qs-colors">
+        {THEMES.map((x) => <button type="button" class="qs-color" data-qs-theme={x.v} aria-pressed="false" title={x.label}><span style={`--c:${x.c}`}></span><span class="visually-hidden">{x.label}</span></button>)}
+      </div>
+      <button type="button" class="qs-size" id="qs-size"><span aria-hidden="true">{ja ? 'あ' : 'A'}＋</span><span class="visually-hidden">{ja ? '文字の大きさを変える' : 'Change text size'}</span></button>
+      <span class="visually-hidden" role="status" id="qs-status"></span>
+    </div>
+  </div>
+
+  <header class="site-header" id="site-header">
     <div class="wrap">
       <a class="logo" href={home}>
         <span class="logo-mark" aria-hidden="true">t3</span>
         <span class="logo-text" lang="en">toi toi toi <span class="logo-lab">lab</span></span>
       </a>
-      <nav class="main-nav" aria-label={ja ? 'メイン' : 'Main'}>
+      <button type="button" class="btn menu-btn" id="menu-btn" aria-expanded="false" aria-controls="main-nav">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        {ja ? 'メニュー' : 'Menu'}
+      </button>
+      <nav class="main-nav" id="main-nav" aria-label={ja ? 'メイン' : 'Main'}>
         <ul>
           {nav.map((n) => <li><a href={n.href} aria-current={current === n.key ? 'page' : undefined}>{n.label}</a></li>)}
         </ul>
@@ -249,9 +275,26 @@ const groups = [
       function open(show) {
         panel.hidden = !show;
         toggle.setAttribute('aria-expanded', String(show));
-        if (show) { sync(); var c = form.querySelector('input:checked'); if (c) c.focus(); } else { toggle.focus(); }
+        if (show) { sync(); var c = form.querySelector('input:checked'); if (c) c.focus(); } else { (toggle.offsetParent ? toggle : document.getElementById('menu-btn')).focus(); }
       }
       toggle.addEventListener('click', function () { open(panel.hidden); });
+      // いちばん上の「色」と「文字の大きさ」、スマホの「メニュー」
+      var qs = Array.prototype.slice.call(document.querySelectorAll('[data-qs-theme]'));
+      function save(k, v) { d.dataset[k] = v; try { localStorage.setItem('t3-' + k, v); } catch (err) {} if (!panel.hidden) sync(); }
+      function syncQs() { qs.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.qsTheme === d.dataset.theme)); }); }
+      qs.forEach(function (b) { b.addEventListener('click', function () { save('theme', b.dataset.qsTheme); }); });
+      new MutationObserver(syncQs).observe(d, { attributes: true, attributeFilter: ['data-theme'] });
+      syncQs();
+      document.getElementById('qs-size').addEventListener('click', function () {
+        var o = ['m', 'l', 'xl'], v = o[(o.indexOf(d.dataset.size) + 1) % 3];
+        save('size', v);
+        var el = form.querySelector('input[name="size"][value="' + v + '"]');
+        document.getElementById('qs-status').textContent = el ? el.parentNode.textContent.trim() : '';
+      });
+      var head = document.getElementById('site-header'), mb = document.getElementById('menu-btn');
+      function menu(o) { head.classList.toggle('menu-open', o); mb.setAttribute('aria-expanded', String(o)); }
+      mb.addEventListener('click', function () { menu(!head.classList.contains('menu-open')); });
+      document.getElementById('main-nav').addEventListener('click', function (e) { if (e.target.closest('a')) menu(false); });
       close.addEventListener('click', function () { open(false); });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) open(false); });
       form.addEventListener('change', function (e) {
