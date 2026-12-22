@@ -1,7 +1,7 @@
 ---
 import Illust from './Illust.astro';
 import Soon from './Soon.astro';
-import { KOMARI, TACHIBA } from '../data/site';
+import { KOMARI, TACHIBA, FEEL } from '../data/site';
 import { MESSAGE } from '../data/message';
 import KyokaTiles from './KyokaTiles.astro';
 import KotsuList from './KotsuList.astro';
@@ -13,15 +13,6 @@ const base = ja ? '' : '/en';
 const hrefK = (slug: string) => `${base}/komari/${slug}/`;
 const hrefT = (slug: string) => `${base}/tachiba/${slug}/`;
 const M = MESSAGE[lang];
-// 最初の画面のタイルに出す、短いことば（困りごとを、本人が言いそうな言い方で）
-const FEEL: Record<string, [string, string]> = {
-  yomu: ['字が読みにくい', 'Text is hard to read'],
-  kaku: ['書くのに時間がかかる', 'Writing takes a long time'],
-  kiku: ['聞こえ・見えの困り', 'Hard to hear or see'],
-  tsutaeru: ['うまく言えない', 'Hard to say what I mean'],
-  sousa: ['手が動かしにくい', 'Hard to use my hands'],
-  mitoosu: ['次が分からず不安', 'Not sure what comes next'],
-};
 const QUICK = ja
   ? [
       { href: '/kyozai/', label: 'アプリ・教材をすぐ使う' },

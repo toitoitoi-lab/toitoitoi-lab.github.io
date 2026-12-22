@@ -1,72 +1,59 @@
 ---
+// サイトマップ：目の見えない人が、画面の読み上げ（iPhone の VoiceOver など）で目的のページへ早く着くためのページ。
+// ・1ページ＝読み上げ1回。名前を先に、短い説明をあとに、1つのリンクの中へまとめる（日付や「随時更新中」は別に読まれて回数が増えるので出さない）
+// ・横に並べず縦1列、行の幅いっぱいを押せるようにする（画面を指でなぞって探すときも見つけやすい）
+// ・まとまりは h2。見出しごとの移動で飛べる。よく使う順に並べ、サイトの決まりごとは最後
 import Base from '../layouts/Base.astro';
-import Crumbs from './Crumbs.astro';
-import Soon from './Soon.astro';
-import Illust from './Illust.astro';
-import { SITEMAP_JA, SITEMAP_EN, fmtDate } from '../data/site';
+import { SITEMAP_JA, SITEMAP_EN, FEEL } from '../data/site';
 interface Props { lang?: 'ja' | 'en' }
 const { lang = 'ja' } = Astro.props;
 const ja = lang === 'ja';
-const MAP = ja ? SITEMAP_JA : SITEMAP_EN;
-const total = MAP.reduce((n, g) => n + g.links.length, 0);
-const icons: Record<string, string> = {
-  home: 'M3 11 12 4l9 7M5 10v10h14V10M10 20v-6h4v6',
-  komari: 'M9 9a3 3 0 1 1 4.5 2.6c-1 .6-1.5 1.2-1.5 2.4M12 17.5v.5M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z',
-  tachiba: 'M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2.5 20c0-3.5 2.5-6 5.5-6s5.5 2.5 5.5 6M17 11a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM15 14.5c.6-.3 1.3-.5 2-.5 2.6 0 4.5 2.2 4.5 5.5',
-  manabi: 'M4 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4zM20 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z',
-  hasshin: 'M3 10v4h3l6 4V6l-6 4H3zM16 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12',
+const ORDER = ['komari', 'tachiba', 'manabi', 'hasshin', 'zentai'];
+const MAP = [...(ja ? SITEMAP_JA : SITEMAP_EN)].sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
+// 耳で聞いて分かる短い説明。ここにないページは名前だけを読む
+const NOTE: Record<string, [string, string]> = {
+  '/hitokufu/': ['同じ方法を、届きやすくする工夫', 'Small changes that help'],
+  '/tachidomaru/': ['先生と子どもの相性を見る', 'Check the fit first'],
+  '/tachiba/sensei/': ['様子から支援の方法を探す', 'Find methods from what you observe'],
+  '/tachiba/honnin/': ['家や学校で試せる方法を探す', 'Find methods to try at home or school'],
+  '/manabi/#kyoka': ['国語、数学、英語など', 'Japanese, math, English and more'],
+  '/manabi/#kotsu': ['覚える、集中する、まとめる', 'Remember, focus, organize'],
+  '/kyozai/': ['学ぶためのアプリ', 'Apps for learning'],
+  '/kyozai/shien/': ['先生と支援者のためのアプリ', 'Apps for teachers and supporters'],
+  '/qol/': ['くらしと仕事を楽にするアプリ', 'Apps for everyday life and work'],
+  '/articles/sekai/': ['海外での使い方の例', 'Examples from around the world'],
 };
+const note = (h: string) => {
+  const path = ja ? h : h.replace(/^\/en\//, '/');
+  const n = NOTE[path] ?? FEEL[path.match(/^\/komari\/(\w+)\/$/)?.[1] ?? ''];
+  return n?.[ja ? 0 : 1];
+};
+// 6つの困りごとを先に、「支援のひと工夫」をあとに
+const links = (g: (typeof MAP)[number]) => (g.id === 'komari' ? [...g.links.filter((l) => l.shapes), ...g.links.filter((l) => !l.shapes)] : g.links);
 const T = ja
-  ? { title: 'サイトマップ', home: 'トップ', intro1: 'このサイトのページは、', groups: `${MAP.length}つのまとまり`, intro2: `に分かれています（全${total}ページ）。まとまりの名前の下に、その中のページが並んでいます。`,
-      jump: 'まとまりへ移動', pages: (n: number) => `${n}ページ`, inside: (h: string) => `${h}の中のページ`, ext: '（外部サイト・新しいタブで開きます）', review: '随時更新中', upd: (d: string) => `最終更新 ${d}` }
-  : { title: 'Sitemap', home: 'Home', intro1: 'Pages on this site are grouped into ', groups: `${MAP.length} sections`, intro2: ` (${total} pages in total). Each section name is followed by the pages inside it.`,
-      jump: 'Jump to a section', pages: (n: number) => `${n} pages`, inside: (h: string) => `Pages in ${h}`, ext: ' (external site, opens in a new tab)', review: 'Updating', upd: (d: string) => `Last updated ${d}` };
+  ? { title: 'サイトマップ', intro: `見出しは${MAP.length}つです。見出しごとに移動できます。`, soon: '準備中', ext: '外部サイト、新しいタブで開きます', sep: '、' }
+  : { title: 'Sitemap', intro: `There are ${MAP.length} headings. You can move from heading to heading.`, soon: 'Coming soon', ext: 'External site, opens in a new tab', sep: ', ' };
 ---
 <Base title={T.title} lang={lang} current="sitemap">
-  <div class="wrap page sitemap-page">
-    <Crumbs lang={lang} items={[{ label: T.home, href: ja ? '/' : '/en/' }, { label: T.title }]} />
-    <h1>{T.title}</h1>
-    <p>{T.intro1}<strong>{T.groups}</strong>{T.intro2}</p>
-
-    <nav class="map-overview" aria-label={T.jump}>
-      <ol>
-        {MAP.map((g, i) => (
-          <li><a href={`#${g.id}`}><span class="num" aria-hidden="true">{i + 1}</span>{g.heading}<span class="count">{T.pages(g.links.length)}</span></a></li>
-        ))}
-      </ol>
-    </nav>
-
-    <ol class="tree">
-      {MAP.map((g, i) => (
-        <li class="tree-group" id={g.id}>
-          <div class="group-head">
-            <span class="group-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={icons[g.icon]}></path></svg>
-            </span>
-            <div>
-              <h2><span class="num" aria-hidden="true">{i + 1}</span>{g.heading}</h2>
-              <p class="group-desc">{g.desc}<span class="count">{ja ? `（${T.pages(g.links.length)}）` : ` (${T.pages(g.links.length)})`}</span></p>
-            </div>
-          </div>
-          <ul class="tree-children" aria-label={T.inside(g.heading)}>
-            {g.links.map((l) => (
-              <li>
-                <a class="child" href={l.href} lang={l.lang} target={l.external ? '_blank' : undefined} rel={l.external ? 'noopener' : undefined}>
-                  {l.shapes
-                    ? <span class={`thumb stage-${l.stage}`}><Illust shapes={l.shapes} /></span>
-                    : <span class="thumb thumb-plain" aria-hidden="true"></span>}
-                  <span class="child-text">
-                    <span class="child-label">{l.label}{l.external && <span class="visually-hidden">{T.ext}</span>}</span>
-                    {l.note && <span class="child-note" aria-hidden={l.external ? 'true' : undefined}>{l.note}</span>}
-                  </span>
-                </a>
-                {!l.ready && <Soon lang={lang} tone={l.review ? 'update' : 'soon'} label={l.review ? T.review : undefined} />}
-                {l.review && l.updated && <span class="updated">{T.upd(fmtDate(l.updated, lang))}</span>}
-              </li>
-            ))}
-          </ul>
-        </li>
-      ))}
-    </ol>
+  <div class="wrap page smap">
+    <h1 id="list" tabindex="-1">{T.title}</h1>
+    <p>{T.intro}</p>
+    {MAP.map((g) => (
+      <section id={g.id}>
+        <h2>{g.heading}</h2>
+        <ul role="list">
+          {links(g).map((l) => {
+            const n = l.external ? T.ext : note(l.href);
+            return (
+              <li><a href={l.href} lang={l.lang} target={l.external ? '_blank' : undefined} rel={l.external ? 'noopener' : undefined}><b>{l.label}</b>{!l.ready && !l.review && <><span class="visually-hidden">{T.sep}</span><small>{T.soon}</small></>}{n && <><span class="visually-hidden">{T.sep}</span><small>{n}</small></>}</a></li>
+            );
+          })}
+        </ul>
+      </section>
+    ))}
   </div>
+  <script is:inline>
+    // サイトマップへのリンクから来たとき（#list）は、見出しに読み上げの位置を移す
+    if (location.hash === '#list') { var h = document.getElementById('list'); if (h) h.focus(); }
+  </script>
 </Base>

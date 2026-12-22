@@ -270,3 +270,13 @@ export function fmtDate(iso: string, lang: 'ja' | 'en' = 'ja') {
 // お問い合わせフォームの版（GAS の版と同じ番号にそろえる。GAS を貼りかえたら、ここも上げる）
 export const FORM_VERSION = '1.6';
 export const BACKEND_URL = 'https://script.google.com/macros/s/AKfycbyrIhqfasMF2cI3vdijHxFgzF95QABwl4FnOjSiLl_i6O6VKEnWm9UGXvvxKQ73AuqG/exec';
+
+// トップのタイルとサイトマップに出す、短いことば（困りごとを、本人が言いそうな言い方で）
+export const FEEL: Record<string, [string, string]> = {
+  yomu: ['字が読みにくい', 'Text is hard to read'],
+  kaku: ['書くのに時間がかかる', 'Writing takes a long time'],
+  kiku: ['聞こえ・見えの困り', 'Hard to hear or see'],
+  tsutaeru: ['うまく言えない', 'Hard to say what I mean'],
+  sousa: ['手が動かしにくい', 'Hard to use my hands'],
+  mitoosu: ['次が分からず不安', 'Not sure what comes next'],
+};
