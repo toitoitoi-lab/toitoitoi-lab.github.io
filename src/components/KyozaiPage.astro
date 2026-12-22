@@ -102,6 +102,20 @@ const crumbs = learner || qol
             {ready && m.url.startsWith('https://toitoitoi-lab.github.io/') && <p class="kz-ver" data-app={m.url} hidden></p>}
             <p class="kz-text">{L.text}</p>
             {L.note && <p class="kz-note">{L.note}</p>}
+            {L.limits && (
+              <details class="kz-limits">
+                <summary>{L.limits.summary}</summary>
+                <div class="kz-limits-body">
+                  {L.limits.lead.map((t) => <p>{t}</p>)}
+                  <ul>{L.limits.items.map((t) => <li set:html={t} />)}</ul>
+                  {L.limits.ok && <p set:html={L.limits.ok} />}
+                  {L.limits.feedback && (() => {
+                    const [pre, post] = L.limits.feedback.text.split('{link}');
+                    return <p>{pre}<a class="inline" href={L.limits.feedback.url} target="_blank" rel="noopener">{L.limits.feedback.label}<span class="visually-hidden">{T.newTab}</span></a>{post}</p>;
+                  })()}
+                </div>
+              </details>
+            )}
             {ready ? (
               <p class="kz-links">
                 <a class="btn btn-solid kz-open" href={m.url} target="_blank" rel="noopener">{T.open}<span class="visually-hidden">：{L.title}{T.newTab}</span></a>

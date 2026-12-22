@@ -702,6 +702,15 @@ html[data-theme='light'] .cf-send-error { color: #B3261E; }
 .kz-title { margin: 0 0 8px; font-size: 1.2rem; line-height: 1.5; }
 .kz-text { margin: 0 0 8px; }
 .kz-note { margin: 0 0 8px; font-size: 0.92rem; color: var(--sub); }
+/* 押すと開く案内（公開版で使えない機能など） */
+.kz-limits { margin: 0 0 12px; border: 2px solid var(--line); border-radius: 12px; }
+.kz-limits > summary { list-style: none; gap: 8px; cursor: pointer; min-height: 44px; display: flex; align-items: center; padding: 6px 14px; font-weight: 700; color: var(--accent-text); }
+.kz-limits > summary::-webkit-details-marker { display: none; }
+.kz-limits > summary::before { content: '▸'; flex: none; }
+.kz-limits[open] > summary::before { content: '▾'; }
+.kz-limits-body { padding: 0 16px 8px; font-size: 0.95rem; }
+.kz-limits-body ul { padding-left: 1.3em; margin: 6px 0 10px; }
+.kz-limits-body li { margin: 4px 0; }
 .kz-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; font-size: 0.85rem; }
 .kz-tags span { padding: 2px 10px; border: 1px dashed var(--line); border-radius: 999px; }
 .kz-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin: auto 0 0; padding-top: 12px; font-weight: 700; }

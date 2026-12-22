@@ -7,6 +7,8 @@
 export type KyozaiKind = 'app' | 'print' | 'slide' | 'video';
 export type KyozaiFor = 'sensei' | 'honnin' | 'qol';
 
+export type Limits = { summary: string; lead: string[]; items: string[]; ok?: string; feedback?: { text: string; label: string; url: string } };
+
 export type Kyozai = {
   slug: string;            // ページ内の目印（/kyozai/#slug）。変えない
   kind: KyozaiKind;
@@ -20,8 +22,9 @@ export type Kyozai = {
   needsSetup?: boolean;    // 自分の Google アカウントでの準備が必要か
   ready?: boolean;         // false なら「準備中」として出す（開くボタンなし）
   // use：「教科と学び方」の教科の欄に出す、使いどころの紹介（kyoka があり、use がある教材だけ出る）
-  ja: { title: string; text: string; note?: string; use?: string; useTag?: string };
-  en: { title: string; text: string; note?: string; use?: string; useTag?: string };
+  // limits：押すと開く案内（公開版で使えない機能など）。items・ok は <b> だけ使ってよい。feedback の {link} が感想フォームのリンクになる
+  ja: { title: string; text: string; note?: string; use?: string; useTag?: string; limits?: Limits };
+  en: { title: string; text: string; note?: string; use?: string; useTag?: string; limits?: Limits };
 };
 
 export const KIND_LABEL = {
@@ -85,6 +88,20 @@ export const KYOZAI: Kyozai[] = [
       title: 'Sunlit Path（場面から英語で伝える）',
       text: '高校「論理・表現Ⅰ」の場面ごとに、お手本を聞いて、自分の文をつくって伝える練習をします。レベルは「中学校の復習」「B1まで」「B2まで」から選べます。文法を1つずつ練習する「文法フォーカス」（現在完了・助動詞・to不定詞・受け身）や、単語を並べて文をつくる「ならべて深める」もあります。キーボード・声・手書き・単語の並べかえで答えられ、CEFR A1–B2 の辞書つきです。',
       note: 'ログインなしで使えます。この版では、答えはどこにも送られません。',
+      limits: {
+        summary: '学校の中で動かさないときに、使えない機能',
+        lead: ['ここから開くのは「公開版」です。ログインなしで、だれでも使えます。', '学校の Google アカウントの中で動かす「学校版」とちがい、次の機能は使えません。'],
+        items: [
+          '<b>写真の読み取り</b>：紙に書いた文を写真にとって、文字にすること。写真を見ながら、キーボードで入れることはできます。',
+          '<b>ほかの機器で続きから</b>：記録は、使っている人のスマホやパソコンの、そのブラウザの中だけに残ります。機種をかえたり、ブラウザのデータを消したりすると、記録はなくなります。',
+          '<b>先生が記録を見ること</b>：生徒の答え・学んだ日・できた文法を、先生がまとめて見たり、集計したりすること。',
+          '<b>ノートと学びの記録を、Google ドキュメントに残すこと</b>：公開版では、アプリの中だけに残ります。',
+          '<b>先生が、クラスに合わせて音や単語を決めること</b>（「音と文字」）。',
+          '<b>冒険の途中で文法の説明を開き、同じ場面にもどること</b>。文法は、ホームの「文法を順に学ぶ」から開けます。',
+        ],
+        ok: '場面で話す・文法・冒険・音と文字・辞書・読み上げ・声での入力・<b>手書きの読み取り</b>は、公開版でも使えます。',
+        feedback: { text: '使ってみたあとで、感想や「こうしたらもっとよい」というアイディアを、{link}で教えてください。アプリをよくするために使います。公開版を使った方の声も歓迎します。', label: '感想フォーム', url: 'https://docs.google.com/forms/d/e/1FAIpQLSc3R8i7D8kRUMzkaInJLEQpUmNowOKodff45p-S1317smjEcg/viewform' },
+      },
       useTag: '中学校の英語の復習',
       use: '中学校で習った文法（There is ～、受け身、助動詞、比べる言い方など）を、「自分の町を紹介する」のような場面の中で復習し、高校の表現へつなげます。中学校の英語をもう一度確かめたい高校生や、学び直したい人に。',
     },
@@ -92,6 +109,20 @@ export const KYOZAI: Kyozai[] = [
       title: 'Sunlit Path (say it in English, scene by scene)',
       text: 'Listen to a model, then build and say your own sentences for everyday scenes, based on the high-school course Logic and Expression I. Choose a level: junior-high review, up to B1, or up to B2. A grammar focus practises one point at a time (present perfect, modal verbs, to-infinitives, the passive), and “Build it” lets you make sentences by putting words in order. Answer by keyboard, voice, handwriting or word tiles, with a CEFR A1–B2 dictionary. (Japanese and English)',
       note: 'No login needed. In this version, answers are not sent anywhere.',
+      limits: {
+        summary: 'What you cannot do outside a school setup',
+        lead: ['This link opens the public version. Anyone can use it without logging in.', 'Unlike the school version, which runs inside a school’s Google accounts, it does not have these features:'],
+        items: [
+          '<b>Reading text from photos</b>: turning a photo of handwriting on paper into text. You can still look at the photo and type.',
+          '<b>Going on from another device</b>: your record stays only in the browser on the phone or computer you are using. It is lost if you change devices or clear the browser’s data.',
+          '<b>Records for teachers</b>: teachers cannot view or total learners’ answers, days studied or grammar results.',
+          '<b>Saving notes and learning records to Google Docs</b>: in the public version they stay inside the app.',
+          '<b>Sounds and words chosen by a teacher for a class</b> (in Sounds and Letters).',
+          '<b>Opening a grammar page during the quest and returning to the same scene</b>. You can open grammar from the home screen.',
+        ],
+        ok: 'Speaking by scene, grammar, the quest, sounds and letters, the dictionary, read-aloud, voice input and <b>handwriting reading</b> all work in the public version.',
+        feedback: { text: 'After you have tried it, please share your impressions and ideas for improvement in the {link} (in Japanese; you may answer in English). They will be used to improve the app. Comments on the public version are welcome too.', label: 'feedback form', url: 'https://docs.google.com/forms/d/e/1FAIpQLSc3R8i7D8kRUMzkaInJLEQpUmNowOKodff45p-S1317smjEcg/viewform' },
+      },
       useTag: 'Review of junior-high English',
       use: 'Go over junior-high grammar (there is, the passive, modal verbs, comparisons and more) inside everyday scenes such as introducing your town, then step up to high-school expressions. For high-school students who want to review junior-high English, and for anyone relearning it. (Japanese and English)',
     },
