@@ -58,10 +58,10 @@ const appsFor = (slug: string) => KYOZAI.filter((m) => m.ready !== false && (m.k
                     return (
                       <li>
                         {L.useTag && <p class="kyoka-app-tag">{L.useTag}</p>}
-                        <h4>{L.title}</h4>
+                        <h4>{L.useTitle ?? L.title}</h4>
                         <p>{L.use}</p>
                         <p class="kyoka-app-links">
-                          <a class="btn btn-solid" href={m.url} target="_blank" rel="noopener">{T.open}<span class="visually-hidden">：{L.title}{T.newTab}</span></a>
+                          <a class="btn btn-solid" href={m.url} target="_blank" rel="noopener">{T.open}<span class="visually-hidden">：{L.useTitle ?? L.title}{T.newTab}</span></a>
                           <a class="inline" href={`${base}/kyozai/#${m.slug}`}>{T.more}</a>
                         </p>
                       </li>

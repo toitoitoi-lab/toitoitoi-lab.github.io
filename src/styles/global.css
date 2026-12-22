@@ -702,6 +702,11 @@ html[data-theme='light'] .cf-send-error { color: #B3261E; }
 .kz-title { margin: 0 0 8px; font-size: 1.2rem; line-height: 1.5; }
 .kz-text { margin: 0 0 8px; }
 .kz-note { margin: 0 0 8px; font-size: 0.92rem; color: var(--sub); }
+.kz-points { margin: 0 0 12px; padding-left: 1.3em; }
+.kz-points li { margin: 6px 0; }
+/* 「開く」の下に出すアンケートのボタン（「開く」より控えめ：枠だけ・少し小さい字） */
+.kz-feedback { margin: 10px 0 12px; }
+.kz-fb { min-height: 44px; border-width: 2px; border-color: var(--line); font-size: 0.92rem; font-weight: 700; padding: 6px 14px; }
 /* 押すと開く案内（公開版で使えない機能など） */
 .kz-limits { margin: 0 0 12px; border: 2px solid var(--line); border-radius: 12px; }
 .kz-limits > summary { list-style: none; gap: 8px; cursor: pointer; min-height: 44px; display: flex; align-items: center; padding: 6px 14px; font-weight: 700; color: var(--accent-text); }

@@ -101,6 +101,8 @@ const crumbs = learner || qol
             <h2 class="kz-title">{L.title}</h2>
             {ready && m.url.startsWith('https://toitoitoi-lab.github.io/') && <p class="kz-ver" data-app={m.url} hidden></p>}
             <p class="kz-text">{L.text}</p>
+            {L.points && <ul class="kz-points">{L.points.map((t) => <li set:html={t} />)}</ul>}
+            {L.after && L.after.map((t) => <p class="kz-text">{t}</p>)}
             {L.note && <p class="kz-note">{L.note}</p>}
             {L.limits && (
               <details class="kz-limits">
@@ -125,6 +127,9 @@ const crumbs = learner || qol
               </p>
             ) : (
               <p class="kz-links"><Soon lang={lang} /></p>
+            )}
+            {ready && L.feedback && (
+              <p class="kz-feedback"><a class="btn kz-fb" href={L.feedback.url} target="_blank" rel="noopener">{L.feedback.label}<span class="visually-hidden">{T.newTab}</span></a></p>
             )}
             {!learner && <p class="kz-updated">{T.updated}：<time datetime={m.updated}>{fmtDate(m.updated, lang)}</time></p>}
           </li>

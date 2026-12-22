@@ -13,6 +13,13 @@ export type Update = { date: string; title: { ja: string; en: string }; ja: stri
 
 export const UPDATES: Update[] = [
   {
+    date: '2026-12-23',
+    title: { ja: '英語アプリ「Sunlit Path」に「冒険する」と「音と文字」を追加', en: 'English app “Sunlit Path”: a quest and Sounds and Letters added' },
+    ja: '入口を「場面で話す」「文法を順に学ぶ」「冒険する」「音と文字」の4つに整理しました。使った感想やアイディアを送れるアンケートも用意しました。',
+    en: 'The English app “Sunlit Path” now has four ways in: Speaking by scene, Grammar step by step, Quest and Sounds and Letters. A survey for sending your impressions and ideas has also been added.',
+    href: '/kyozai/#sunlit-path',
+  },
+  {
     date: '2026-12-17',
     title: { ja: '英語アプリ「Sunlit Path」を v0.37 に更新', en: 'English app “Sunlit Path” updated to v0.37' },
     ja: '英語アプリ「Sunlit Path」を v0.37 に更新しました。レベルに「B1まで」「B2まで」を加え、辞書も B2 までになりました。文法を1つずつ練習する「文法フォーカス」（現在完了・助動詞・to不定詞・受け身。使い方ごとの練習、似た文法とくらべる練習、まとめテストつき）、聞いて単語を並べて文をつくる「ならべて深める」、文章を読んで聞いて答える「6 読む」を加えました。新しいテーマ「A Day Abroad」では、世界の50以上の都市の地図で道案内をしながら、旅で使う英語を練習できます。学んだ日やできるようになったことを残す「学びの記録」、色や文字の太さの設定も加えました。',
