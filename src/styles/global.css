@@ -28,6 +28,44 @@
   color-scheme: dark;
 }
 
+/* パステル（英語アプリ Sunlit Path の「パステル」と同じ系統の色）。白に近い背景＋濃い文字。強調色の設定は使わず、その色に固定 */
+:root[data-theme='ichigo'] {
+  --bg: #fff0f4; --panel: #ffffff; --fg: #3a1f29; --sub: #6e4a57; --line: #d98fa6; --card-line: #d98fa6;
+  --accent-fill: #c2185b; --on-accent: #ffffff; --accent-text: #c2185b; --violet-text: #4A33B0; --focus: #c2185b;
+  --glow: transparent; --ray: transparent;
+  --il-cream: #F3EFE4; --il-lime: #6E9000; --il-violet: #8472E0; --il-coral: #E0714E; --il-sky: #3FA6D6;
+  --il-ink: #23272F; --il-line: #23272F; --il-check: #415E00; --il-code: #4A33B0;
+  --st-violet: #ffe3ec; --st-sky: #ffe9dc; --st-coral: #fbe6f3;
+  color-scheme: light;
+}
+:root[data-theme='lavender'] {
+  --bg: #f6f1ff; --panel: #ffffff; --fg: #2a2140; --sub: #5b4f75; --line: #b59ce8; --card-line: #b59ce8;
+  --accent-fill: #6a3fc4; --on-accent: #ffffff; --accent-text: #6a3fc4; --violet-text: #4A33B0; --focus: #6a3fc4;
+  --glow: transparent; --ray: transparent;
+  --il-cream: #F3EFE4; --il-lime: #6E9000; --il-violet: #8472E0; --il-coral: #E0714E; --il-sky: #3FA6D6;
+  --il-ink: #23272F; --il-line: #23272F; --il-check: #415E00; --il-code: #4A33B0;
+  --st-violet: #ece3ff; --st-sky: #e2ecff; --st-coral: #fde6f0;
+  color-scheme: light;
+}
+:root[data-theme='mint'] {
+  --bg: #effbf6; --panel: #ffffff; --fg: #16302a; --sub: #3f5f55; --line: #7cc4a5; --card-line: #7cc4a5;
+  --accent-fill: #0b7a5a; --on-accent: #ffffff; --accent-text: #0b7a5a; --violet-text: #4A33B0; --focus: #0b7a5a;
+  --glow: transparent; --ray: transparent;
+  --il-cream: #F3EFE4; --il-lime: #6E9000; --il-violet: #8472E0; --il-coral: #E0714E; --il-sky: #3FA6D6;
+  --il-ink: #23272F; --il-line: #23272F; --il-check: #415E00; --il-code: #4A33B0;
+  --st-violet: #dcf5ea; --st-sky: #ddf0fb; --st-coral: #fbeedd;
+  color-scheme: light;
+}
+:root[data-theme='sora'] {
+  --bg: #eef7ff; --panel: #ffffff; --fg: #13283d; --sub: #44607a; --line: #8bbbe6; --card-line: #8bbbe6;
+  --accent-fill: #1565c0; --on-accent: #ffffff; --accent-text: #1565c0; --violet-text: #4A33B0; --focus: #1565c0;
+  --glow: transparent; --ray: transparent;
+  --il-cream: #F3EFE4; --il-lime: #6E9000; --il-violet: #8472E0; --il-coral: #E0714E; --il-sky: #3FA6D6;
+  --il-ink: #23272F; --il-line: #23272F; --il-check: #415E00; --il-code: #4A33B0;
+  --st-violet: #dcefff; --st-sky: #e6e6ff; --st-coral: #ffeadd;
+  color-scheme: light;
+}
+
 /* ===== 文字の大きさ・形・間隔 ===== */
 html { font-size: 112.5%; } /* 18px */
 html[data-size='l'] { font-size: 131.25%; } /* 21px */
@@ -621,8 +659,8 @@ html[data-float='hide'] .floatbar.summoned { display: flex; }
 .cf-dl dd { margin: 4px 0 0; padding-bottom: 12px; border-bottom: 1px solid var(--line); white-space: pre-wrap; overflow-wrap: anywhere; }
 .cf-send-error { color: #ff8a80; font-weight: 700; }
 .cf-confirm:focus, .cf-done:focus, .cf-errors:focus { outline: none; }
-html[data-theme='light'] .cf-field [aria-invalid=true], html[data-theme='light'] .cf-errors { border-color: #B3261E; }
-html[data-theme='light'] .cf-send-error { color: #B3261E; }
+html:is([data-theme='light'],[data-theme='ichigo'],[data-theme='lavender'],[data-theme='mint'],[data-theme='sora']) .cf-field [aria-invalid=true], html:is([data-theme='light'],[data-theme='ichigo'],[data-theme='lavender'],[data-theme='mint'],[data-theme='sora']) .cf-errors { border-color: #B3261E; }
+html:is([data-theme='light'],[data-theme='ichigo'],[data-theme='lavender'],[data-theme='mint'],[data-theme='sora']) .cf-send-error { color: #B3261E; }
 @media (forced-colors: active) { .cf-purpose, .cf-chip, .cf-field input, .cf-field textarea { border-color: CanvasText; } }
 
 /* 運営者ページ */
@@ -1242,3 +1280,53 @@ html[lang="de"] .kyoka-tile { min-width: 0; }
 html[lang="de"] .kyoka-tile > * { min-width: 0; }
 html[lang="de"] .kyoka-detail li > * { min-width: 0; }
 html[lang="de"] .kyoka-detail { grid-template-columns: minmax(0, 1fr); }
+
+/* ===== いちばん上の「色」と「文字の大きさ」（全ページ） ===== */
+.quickset { position: relative; z-index: 46; background: var(--panel); border-bottom: 1px solid var(--line); }
+.quickset > div { max-width: 1280px; margin: 0 auto; padding: 4px clamp(10px, 4vw, 56px); display: flex; align-items: center; gap: 8px; }
+.qs-label { font-weight: 700; font-size: 16px; flex: none; }
+.qs-colors { display: flex; flex: 1 1 auto; max-width: 420px; }
+.qs-color { flex: 1 1 0; min-width: 26px; height: 48px; padding: 0; border: 0; background: transparent; cursor: pointer; display: grid; place-items: center; }
+.qs-color > span:first-child { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--sub); background: var(--c); }
+.qs-color[aria-pressed='true'] > span:first-child { outline: 3px solid var(--accent-text); outline-offset: 2px; }
+.qs-size { flex: none; min-width: 60px; height: 44px; margin-left: auto; padding: 0 10px; border: 2px solid var(--line); border-radius: 10px; background: transparent; color: var(--fg); font: inherit; font-size: 18px; font-weight: 700; cursor: pointer; }
+@media (max-width: 380px) { .qs-label { display: none; } .quickset > div { gap: 4px; } .qs-color > span:first-child { width: 24px; height: 24px; } }
+html:not(.js) .quickset { display: none; }
+html:is([data-theme='ichigo'],[data-theme='lavender'],[data-theme='mint'],[data-theme='sora']) .kz-soon { opacity: 1; }
+
+/* スマホ・縦長の画面では、メニューをボタンにまとめる（JS が動くときだけ） */
+.menu-btn { display: none; }
+@media (max-width: 860px) {
+  html.js .menu-btn { display: inline-flex; }
+  html.js .site-header .wrap { min-height: 64px; padding-top: 6px; padding-bottom: 6px; }
+  html.js .site-header .wrap { gap: 8px 12px; }
+  html.js .site-header .logo { gap: 9px; min-width: 0; }
+  html.js .site-header .logo-mark { width: 36px; height: 36px; font-size: 15px; }
+  html.js .site-header .logo-text { font-size: clamp(16px, 4.8vw, 24px); white-space: nowrap; }
+  html.js .site-header .menu-btn { padding: 0 12px; font-size: 17px; }
+  html.js .site-header .main-nav, html.js .site-header .header-tools { display: none; }
+  html.js .site-header.menu-open .main-nav, html.js .site-header.menu-open .header-tools { display: flex; flex-basis: 100%; flex-wrap: wrap; }
+  html.js .site-header.menu-open .main-nav ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; }
+  html.js .site-header.menu-open .main-nav a { display: flex; align-items: center; min-height: 52px; padding: 6px 14px; border: 2px solid var(--line); border-radius: 12px; }
+}
+
+/* ===== トップ：最初の画面 ===== */
+.first { padding-top: 14px; padding-bottom: 8px; scroll-margin-top: 8px; }
+.first h1 { font-size: clamp(1.3rem, 5.6vw, 2.4rem); line-height: 1.35; margin: 0 0 12px; letter-spacing: 0; word-break: auto-phrase; }
+.need-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.need { display: block; height: 100%; padding-bottom: 8px; border: 2px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--panel); text-align: center; text-decoration: none; }
+.need:hover, .need:focus-visible { border-color: var(--accent-text); }
+.need-art { height: 84px; padding: 5px; display: flex; align-items: center; justify-content: center; }
+.need-art svg { display: block; height: 100%; width: auto; max-width: 100%; }
+.need b { display: block; margin-top: 5px; font-size: 1.22rem; line-height: 1.3; }
+.need small { display: block; padding: 0 6px; color: var(--sub); font-size: 0.82rem; line-height: 1.35; }
+.quick { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
+.quick a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; height: 100%; padding: 8px 16px; border: 2px solid var(--line); border-radius: 14px; background: var(--panel); font-weight: 700; text-decoration: none; }
+.quick a:hover { border-color: var(--accent-text); }
+.quick a::after { content: '›'; font-size: 1.7em; line-height: 1; color: var(--accent-text); }
+.first-sub { margin: 14px 0 0; }
+@media (min-width: 720px) { .need-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } .need-art { height: 130px; } .quick { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .quick { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.hero.hero-low h2.hero-t { font-size: clamp(1.8rem, 5vw, 3rem); line-height: 1.25; margin: 0; }
+.hero.hero-low h2.hero-t em { font-style: normal; color: var(--accent-text); }
+html[data-size='xl'] .need b { overflow-wrap: anywhere; }
