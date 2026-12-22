@@ -1346,3 +1346,5 @@ html[data-size='xl'] .need b { overflow-wrap: anywhere; }
 .intro-first b { display: block; font-size: 1.06rem; word-break: auto-phrase; }
 .intro-first span { display: block; color: var(--sub); font-size: 0.86rem; word-break: auto-phrase; }
 a.intro-first::after { content: '›'; position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-size: 1.7em; line-height: 1; color: var(--accent-text); }
+/* 表示設定を開いている間は、上の「色」の行や下の操作ボタンより手前に出す */
+.site-header:has(.settings:not([hidden])) { z-index: 90; }
