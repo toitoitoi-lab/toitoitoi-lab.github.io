@@ -50,9 +50,24 @@ const DOUGU = ja
     ];
 ---
 <div class="wrap">
+  {/* このサイトの説明：初めて開いた人に、何のサイトか・だれ向けかを先に伝える */}
+  <section class="intro" aria-labelledby="h-intro">
+    <h1 id="h-intro">{ja ? <>「読みにくい」「書きにくい」を<wbr /><em>道具で助ける</em>サイトです</> : <>Tools that help when reading or writing is <em>hard</em></>}</h1>
+    <p class="intro-lead">{ja ? 'スマホ・タブレット・アプリなどを使って、学びやくらしの困りごとを軽くする方法を紹介しています。' : 'Ways to use phones, tablets and apps to ease difficulties in learning and everyday life.'}</p>
+    <dl class="intro-facts">
+      <div><dt>{ja ? 'だれに' : 'For'}</dt><dd>{ja ? '子ども・大人の本人、家族、先生・支援者' : 'Learners of any age, families, teachers and supporters'}</dd></div>
+      <div><dt>{ja ? 'あるもの' : 'Inside'}</dt><dd>{ja ? '困りごと別の方法、教材アプリ、記事' : 'Methods for each need, learning apps and articles'}</dd></div>
+      <div><dt>{ja ? '作った人' : 'Made by'}</dt><dd>{ja ? '公立学校の教員が、個人で作っています' : 'A public school teacher, as a personal project'}</dd></div>
+    </dl>
+    <div class="intro-go">
+      <a class="btn btn-solid" href="#komari">{ja ? '困りごとから探す' : 'Find by need'}<span aria-hidden="true">↓</span></a>
+      <a class="btn" href={`${base}/kyozai/`}>{ja ? 'アプリ・教材を使う' : 'Use apps and materials'}</a>
+    </div>
+  </section>
+
   {/* 最初の画面：スマホの縦画面で、1回押せば目的のページに着く */}
   <section class="first" id="komari" aria-labelledby="h-komari">
-    <h1 id="h-komari">{ja ? 'どんなことで、困っていますか？' : 'What is difficult for you?'}</h1>
+    <h2 id="h-komari">{ja ? 'どんなことで、困っていますか？' : 'What is difficult for you?'}</h2>
     <ul class="need-grid">
       {KOMARI.map((k) => (
         <li><a class="need" href={hrefK(k.slug)}>

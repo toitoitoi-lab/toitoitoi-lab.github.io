@@ -1312,7 +1312,7 @@ html:is([data-theme='ichigo'],[data-theme='lavender'],[data-theme='mint'],[data-
 
 /* ===== トップ：最初の画面 ===== */
 .first { padding-top: 14px; padding-bottom: 8px; scroll-margin-top: 8px; }
-.first h1 { font-size: clamp(1.3rem, 5.6vw, 2.4rem); line-height: 1.35; margin: 0 0 12px; letter-spacing: 0; word-break: auto-phrase; }
+.first :is(h1, h2) { font-size: clamp(1.3rem, 5.6vw, 2.4rem); line-height: 1.35; margin: 0 0 12px; letter-spacing: 0; word-break: auto-phrase; }
 .need-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .need { display: block; height: 100%; padding-bottom: 8px; border: 2px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--panel); text-align: center; text-decoration: none; }
 .need:hover, .need:focus-visible { border-color: var(--accent-text); }
@@ -1330,3 +1330,15 @@ html:is([data-theme='ichigo'],[data-theme='lavender'],[data-theme='mint'],[data-
 .hero.hero-low h2.hero-t { font-size: clamp(1.8rem, 5vw, 3rem); line-height: 1.25; margin: 0; }
 .hero.hero-low h2.hero-t em { font-style: normal; color: var(--accent-text); }
 html[data-size='xl'] .need b { overflow-wrap: anywhere; }
+
+/* トップ：サイトの説明（スマホでは最初の1画面） */
+.intro { padding: 22px 0 26px; }
+.intro h1 { margin: 0; font-size: clamp(1.6rem, 7vw, 3rem); line-height: 1.4; letter-spacing: 0; word-break: auto-phrase; }
+.intro h1 em { display: inline-block; font-style: normal; color: var(--accent-text); }
+.intro-lead { margin: 14px 0 0; max-width: 40em; line-height: 1.7; word-break: auto-phrase; }
+.intro-facts { margin: 18px 0 0; border-top: 1px solid var(--line); }
+.intro-facts > div { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); line-height: 1.5; }
+.intro-facts dt { flex: 0 0 4.6em; font-weight: 700; color: var(--accent-text); }
+.intro-facts dd { margin: 0; min-width: 0; word-break: auto-phrase; }
+.intro-go { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.intro-go .btn { flex: 1 1 260px; max-width: 420px; min-height: 58px; justify-content: center; }
