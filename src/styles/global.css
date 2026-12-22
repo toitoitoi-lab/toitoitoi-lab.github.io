@@ -1342,3 +1342,7 @@ html[data-size='xl'] .need b { overflow-wrap: anywhere; }
 .intro-facts dd { margin: 0; min-width: 0; word-break: auto-phrase; }
 .intro-go { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
 .intro-go .btn { flex: 1 1 260px; max-width: 420px; min-height: 58px; justify-content: center; }
+.intro-first { display: block; position: relative; max-width: 40em; margin: 16px 0 0; padding: 12px 38px 12px 14px; border: 2px solid var(--accent-text); border-radius: 14px; background: var(--panel); text-decoration: none; line-height: 1.5; }
+.intro-first b { display: block; font-size: 1.06rem; word-break: auto-phrase; }
+.intro-first span { display: block; color: var(--sub); font-size: 0.86rem; word-break: auto-phrase; }
+a.intro-first::after { content: '›'; position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-size: 1.7em; line-height: 1; color: var(--accent-text); }
