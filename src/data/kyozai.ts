@@ -102,7 +102,7 @@ export const KYOZAI: Kyozai[] = [
         '「音と文字」は、作者が Jolly Phonics の研修で学んだことを生かして、独自に作りました。Jolly Phonics の公式の教材ではありません。',
       ],
       feedback: { label: '感想・アイディアを送る（アンケート）', url: 'https://docs.google.com/forms/d/e/1FAIpQLSc3R8i7D8kRUMzkaInJLEQpUmNowOKodff45p-S1317smjEcg/viewform' },
-      note: 'ログインなしで使えます。答えや記録は、使っている人のスマホやパソコンの、ブラウザの中だけに残ります。声で答えるときは、ブラウザの音声入力を使うので、声がブラウザの会社に送られることがあります。',
+      note: 'ログインなしで使えます。答えや記録は、使っている人のスマホやパソコンの、ブラウザの中だけに残ります。toi toi toi lab（このサイト）や作者のところには、記録は残りません。声で答えるときは、ブラウザの音声入力を使うので、声がブラウザの会社に送られることがあります。',
       limits: {
         summary: '公開版では使えない機能（学校の Google アカウントで設定すると使えます）',
         lead: ['ここから開くのは「公開版」です。ログインなしで、だれでも使えます。', '学校の Google アカウントの中で動かす「学校版」とちがい、次の機能は使えません。'],
@@ -135,7 +135,7 @@ export const KYOZAI: Kyozai[] = [
         'Sounds and Letters was made independently, drawing on what the author learned in Jolly Phonics training. It is not official Jolly Phonics material.',
       ],
       feedback: { label: 'Send impressions and ideas (survey)', url: 'https://docs.google.com/forms/d/e/1FAIpQLSc3R8i7D8kRUMzkaInJLEQpUmNowOKodff45p-S1317smjEcg/viewform' },
-      note: 'No login needed. Your answers and records stay only in the browser on the phone or computer you are using. When you answer by voice, your browser’s speech recognition is used, so your voice may be sent to the browser’s provider.',
+      note: 'No login needed. Your answers and records stay only in the browser on the phone or computer you are using. No record is kept on toi toi toi lab (this site) or by the author. When you answer by voice, your browser’s speech recognition is used, so your voice may be sent to the browser’s provider.',
       limits: {
         summary: 'Not available in the public version (available when set up in a school Google account)',
         lead: ['This link opens the public version. Anyone can use it without logging in.', 'Unlike the school version, which runs inside a school’s Google accounts, it does not have these features:'],
